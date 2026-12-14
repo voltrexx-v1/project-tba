@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -7,31 +6,39 @@ import (
 )
 
 func main() {
-	// Mengecek apakah nama file sudah diberikan
 	if len(os.Args) < 2 {
 		fmt.Println("Cara penggunaan: go run . <path_file>")
 		return
 	}
 
-	// Membaca file
 	namaFile := os.Args[1]
-	isiFile, kesalahan := os.ReadFile(namaFile)
+	isiFile, err := os.ReadFile(namaFile)
 
-	if kesalahan != nil {
-		fmt.Println("Gagal membaca file:", kesalahan)
+	if err != nil {
+		fmt.Println("Gagal membaca file:", err)
 		return
 	}
 
-	// Memanggil fungsi Split
+	// Tahap 1: Splitter
 	hasil := Split(string(isiFile))
 
-	// Menampilkan hasil
-	fmt.Print("[")
-	for i, kata := range hasil {
-		if i > 0 {
-			fmt.Print(", ")
+	fmt.Println("=== HASIL SPLITTER ===")
+	fmt.Printf("%q\n", hasil)
+
+	// Tahap 2: DFA
+	fmt.Println("\n=== HASIL DFA ===")
+
+	for _, lexeme := range hasil {
+		token, ok := ClassifyLexeme(lexeme)
+
+		if !ok {
+			fmt.Printf("%q -> REJECTED\n", lexeme)
+			fmt.Println("\nHASIL AKHIR: REJECTED")
+			return
 		}
-		fmt.Printf("%q", kata)
+
+		fmt.Printf("%q -> %s\n", token.Lexeme, token.Type)
 	}
-	fmt.Println("]")
+
+	fmt.Println("\nHASIL AKHIR: ACCEPTED")
 }
