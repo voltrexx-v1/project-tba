@@ -1,3 +1,3 @@
-module tba-project
+module fathan-dfa-cpp
 
-go 1.21
+go 1.22
