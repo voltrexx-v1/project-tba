@@ -6,7 +6,6 @@ import (
 	"strings"
 )
 
-// formatDaftarLexeme memformat slice lexeme agar mudah dibaca seperti ["total", "=", "100", ";"].
 func formatDaftarLexeme(daftar []string) string {
 	hasil := make([]string, len(daftar))
 	for i, item := range daftar {
@@ -15,7 +14,6 @@ func formatDaftarLexeme(daftar []string) string {
 	return "[" + strings.Join(hasil, ", ") + "]"
 }
 
-// hitungLebarKolom menentukan lebar minimum kolom lexeme agar tanda panah "->" sejajar rapi.
 func hitungLebarKolom(daftar []string) int {
 	lebar := 6
 	for _, item := range daftar {
@@ -26,10 +24,6 @@ func hitungLebarKolom(daftar []string) int {
 	return lebar
 }
 
-// Program utama Multi-DFA TBA.
-// Catatan batasan: program ini hanya melakukan pengenalan token (analisis leksikal)
-// berdasarkan lima DFA, bukan pemeriksaan struktur sintaks bahasa C++ secara penuh.
-// Contohnya, "total + ;" tetap diterima karena setiap lexeme dikenali oleh kelima DFA.
 func main() {
 	fmt.Println("================================")
 	fmt.Println("       MULTI-DFA TBA")
@@ -48,7 +42,6 @@ func main() {
 	namaFile := os.Args[1]
 	fmt.Printf("File: %s\n\n", namaFile)
 
-	// Membaca isi file berdasarkan path dinamis dari pengguna.
 	isiFile, err := os.ReadFile(namaFile)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -59,10 +52,8 @@ func main() {
 		return
 	}
 
-	// Tahap 1: Splitter memecah isi file C++ menjadi daftar lexeme.
 	hasil := Split(string(isiFile))
 
-	// Tangani kondisi file kosong atau hanya berisi whitespace.
 	if len(hasil) == 0 {
 		fmt.Printf("Error: File \"%s\" kosong atau tidak berisi lexeme.\n", namaFile)
 		return
@@ -72,13 +63,11 @@ func main() {
 	fmt.Println(formatDaftarLexeme(hasil))
 	fmt.Println()
 
-	// Tahap 2: Multi-DFA memeriksa seluruh lexeme hasil Splitter.
 	fmt.Println("Hasil Klasifikasi:")
 	lebar := hitungLebarKolom(hasil)
 
 	tokens, ok := ClassifyAll(hasil)
 	if !ok {
-		// Tampilkan hasil sampai ditemukan lexeme yang tidak dikenali.
 		for _, lexeme := range hasil {
 			token, valid := ClassifyLexeme(lexeme)
 			if !valid {
