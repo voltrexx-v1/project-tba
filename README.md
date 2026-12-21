@@ -100,7 +100,7 @@ Anda dapat memasukkan lokasi file `.cpp` mana pun secara bebas. Jika lokasi file
 
 ```bash
 go run . contoh_sendiri.cpp
-go run . "D:\Materi Kuliah\TBA\input.cpp"
+go run . "D:\TBA\project-tba\input.cpp"
 ```
 
 ---
